@@ -814,5 +814,17 @@
    "JR platforms are on the ground floor, so there is no need to use escalators."
   ],
   "answer": 1
+ },
+ "OhnGo6iNaNw": {
+  "start": 253.95,
+  "end": 333.95,
+  "wpm": 66,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker dislikes shopping at the Ginza building under the expressway.",
+   "The speaker enjoys collecting cosmetics and recently bought a Korean lipstick.",
+   "The speaker thinks Korean cosmetics are too expensive to buy."
+  ],
+  "answer": 1
  }
 }

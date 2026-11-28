@@ -1210,5 +1210,17 @@
    "A dentist is explaining how to brush and floss teeth correctly."
   ],
   "answer": 0
+ },
+ "_aobYrj9F_w": {
+  "start": 332.93,
+  "end": 413.23,
+  "wpm": 116,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "A nurse gets ready for her shift, then listens to the night team's report and takes notes on key patient information.",
+   "A nurse buys medicines and supplies at a pharmacy before starting her day.",
+   "A nurse finishes a night shift and hands over her patient files to the day team."
+  ],
+  "answer": 0
  }
 }

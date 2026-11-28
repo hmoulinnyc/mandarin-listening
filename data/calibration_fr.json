@@ -1126,5 +1126,17 @@
    "It is a modern cake made only to look like a rainbow cake, with no difference in flavor."
   ],
   "answer": 1
+ },
+ "BjfsTbm1Weo": {
+  "start": 74.2,
+  "end": 150.41,
+  "wpm": 205,
+  "question": "According to the passage, what is the main point the speaker makes about Teddy Riner's candidacy?",
+  "options": [
+   "Teddy Riner is a professional politician who is following the same path as Emmanuel Macron.",
+   "Teddy Riner's candidacy echoes Emmanuel Macron's 2016 claim to be an outsider, though Macron was actually part of the elite.",
+   "Teddy Riner is less sincere than Macron because he has no political experience."
+  ],
+  "answer": 1
  }
 }

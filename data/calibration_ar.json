@@ -598,5 +598,17 @@
    "A friend who taught them Portuguese and French"
   ],
   "answer": 0
+ },
+ "qqZVGyrL5Z0": {
+  "start": 208.47,
+  "end": 283.59,
+  "wpm": 0,
+  "question": "What is the passage mainly about?",
+  "options": [
+   "A person waking up early and watching the sunrise, plants, and swimming pools",
+   "A person going to a market to buy flowers and food",
+   "A person traveling by car to a big city"
+  ],
+  "answer": 0
  }
 }
