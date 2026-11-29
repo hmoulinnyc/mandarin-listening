@@ -790,5 +790,17 @@
    "The author is as famous as Shakespeare, so everyone should read her books"
   ],
   "answer": 0
+ },
+ "XIdhKE0zKW4": {
+  "start": 315.44,
+  "end": 398.24,
+  "wpm": 143,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "A man is describing feeling trapped and uncomfortable in a crowded place, unable to relax or concentrate on his book.",
+   "A man is describing a relaxing day at the beach, enjoying the warm weather and reading a good book.",
+   "A man is explaining how to care for flowers so they do not wilt when they lack water."
+  ],
+  "answer": 0
  }
 }

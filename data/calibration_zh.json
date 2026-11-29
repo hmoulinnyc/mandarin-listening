@@ -750,5 +750,17 @@
    "She stopped loving them as soon as they were placed with a stranger's family"
   ],
   "answer": 1
+ },
+ "n_WE6AG6cWg": {
+  "start": 189.73,
+  "end": 265.97,
+  "wpm": 92,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker explains how to cook egg pancakes at home.",
+   "The speaker describes their breakfast and then a local market in Hualien that they enjoy visiting.",
+   "The speaker complains that markets in Hualien are too crowded."
+  ],
+  "answer": 1
  }
 }

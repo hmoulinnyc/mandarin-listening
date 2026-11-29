@@ -1138,5 +1138,17 @@
    "Teddy Riner is less sincere than Macron because he has no political experience."
   ],
   "answer": 1
+ },
+ "UMWbivv1OFg": {
+  "start": 233.28,
+  "end": 309.48,
+  "wpm": 170,
+  "question": "What is the main point of the passage?",
+  "options": [
+   "The stars near the black hole at the center of the Milky Way are a loosely related group that orbits it closely, and scientists are puzzled about how young stars could form there.",
+   "Stars near the center of the Milky Way are a tight family that were all born together in one place.",
+   "The black hole at the center of the Milky Way is slowly losing its stars, and most of them have already disappeared."
+  ],
+  "answer": 0
  }
 }

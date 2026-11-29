@@ -1210,5 +1210,29 @@
    "Learning Portuguese is impossible without knowing English or Spanish."
   ],
   "answer": 1
+ },
+ "jM8B3s5jhJE": {
+  "start": 336.79,
+  "end": 411.8,
+  "wpm": 78,
+  "question": "What is the main topic of this passage?",
+  "options": [
+   "Ordering food at a restaurant",
+   "Describing people and animals with adjectives like thin, fat, strong, and weak",
+   "Planning a trip to a new city"
+  ],
+  "answer": 1
+ },
+ "38_bLZIIGsU": {
+  "start": 279.84,
+  "end": 355.0,
+  "wpm": 135,
+  "question": "What is the main point of the passage?",
+  "options": [
+   "Portuguese newspapers have always been free from government control.",
+   "Portuguese newspapers began in 1715 and have never changed their names.",
+   "The history of Portuguese newspapers shows how early papers like the Gazeta de Lisboa became today's Diário da República, where laws are published."
+  ],
+  "answer": 2
  }
 }

@@ -826,5 +826,17 @@
    "The speaker thinks Korean cosmetics are too expensive to buy."
   ],
   "answer": 1
+ },
+ "D-WinifVHog": {
+  "start": 243.75,
+  "end": 326.46,
+  "wpm": 59,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker is describing a visit to Enoshima, including a shopping street and a sloped path.",
+   "The speaker is explaining how to buy an ocean-view ticket at a station on Enoshima.",
+   "The speaker is complaining that all the shops on Enoshima are closed on weekends."
+  ],
+  "answer": 0
  }
 }

@@ -610,5 +610,17 @@
    "A person traveling by car to a big city"
   ],
   "answer": 0
+ },
+ "8SYvbbCZPao": {
+  "start": 233.16,
+  "end": 312.37,
+  "wpm": 1,
+  "question": "What is the speaker mainly talking about?",
+  "options": [
+   "Her favorite dessert, a soft cheese sweet called halawet al-jibn",
+   "How to make ice cream at home",
+   "A traditional coffee drink served in Lebanon"
+  ],
+  "answer": 0
  }
 }
