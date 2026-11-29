@@ -1234,5 +1234,17 @@
    "The history of Portuguese newspapers shows how early papers like the Gazeta de Lisboa became today's Diário da República, where laws are published."
   ],
   "answer": 2
+ },
+ "niQNnHWc8JU": {
+  "start": 236.6,
+  "end": 311.96,
+  "wpm": 93,
+  "question": "What is the main purpose of this passage?",
+  "options": [
+   "It is inviting the listener to join a Portuguese-learning community and visit the link in the description.",
+   "It is teaching the listener how to ask for directions to a bakery.",
+   "It is telling a story about a funny event at a bakery."
+  ],
+  "answer": 0
  }
 }

@@ -762,5 +762,17 @@
    "The speaker complains that markets in Hualien are too crowded."
   ],
   "answer": 1
+ },
+ "BSOsM9dApUU": {
+  "start": 150.5,
+  "end": 225.63,
+  "wpm": 71,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Chinese people eat beef tripe because it is cheaper than beef, and workers in Chongqing who had little money ate it in hot pot.",
+   "Beef tripe is the most popular and expensive meat in Chinese hot pot restaurants.",
+   "Workers in Chongqing prefer beef tripe because it has a strong and rich flavor."
+  ],
+  "answer": 0
  }
 }

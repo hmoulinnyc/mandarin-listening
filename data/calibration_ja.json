@@ -838,5 +838,17 @@
    "The speaker is complaining that all the shops on Enoshima are closed on weekends."
   ],
   "answer": 0
+ },
+ "AWHG-5gEHzA": {
+  "start": 320.38,
+  "end": 392.0,
+  "wpm": 127,
+  "question": "What is the main point of this video passage?",
+  "options": [
+   "A reporter visits a trade show, tries out camera lenses and displays, and then heads home.",
+   "A chef teaches viewers how to cook Taiwanese noodles at a food stall.",
+   "A sports team reviews its practice footage at a stadium in Yokohama."
+  ],
+  "answer": 0
  }
 }

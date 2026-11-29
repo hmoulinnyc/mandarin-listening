@@ -1150,5 +1150,17 @@
    "The black hole at the center of the Milky Way is slowly losing its stars, and most of them have already disappeared."
   ],
   "answer": 0
+ },
+ "bQQJet5No90": {
+  "start": 221.61,
+  "end": 297.45,
+  "wpm": 180,
+  "question": "According to the passage, what is the main reason scientists began to doubt that Kamo'oalewa comes from the main asteroid belt?",
+  "options": [
+   "It was found to have a very unusual orbit that no asteroid could follow.",
+   "Its surface composition resembles lunar rocks rather than typical near-Earth asteroids.",
+   "Its light was too faint to be analyzed with any telescope."
+  ],
+  "answer": 1
  }
 }
