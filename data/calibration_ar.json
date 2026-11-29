@@ -622,5 +622,17 @@
    "A traditional coffee drink served in Lebanon"
   ],
   "answer": 0
+ },
+ "X8LeHOkWHXY": {
+  "start": 210.95,
+  "end": 287.77,
+  "wpm": 0,
+  "question": "What is the speaker mainly describing?",
+  "options": [
+   "A photo of the sea that he took in the morning",
+   "A photo he took at noon in the mountains of Lebanon",
+   "A photo of Rachel that he took in a city at night"
+  ],
+  "answer": 1
  }
 }

@@ -850,5 +850,17 @@
    "A sports team reviews its practice footage at a stadium in Yokohama."
   ],
   "answer": 0
+ },
+ "25auAtGm0sw": {
+  "start": 296.99,
+  "end": 373.92,
+  "wpm": 80,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Hanami is a traditional Japanese event where people enjoy cherry blossoms with food and drinks, often with food stalls.",
+   "Hanami is a winter festival where people light up trees and eat hot soup.",
+   "Hanami is a modern sport where people compete to take the best photos of flowers."
+  ],
+  "answer": 0
  }
 }

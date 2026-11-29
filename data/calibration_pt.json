@@ -1246,5 +1246,17 @@
    "It is telling a story about a funny event at a bakery."
   ],
   "answer": 0
+ },
+ "kg6KKH3N6Oc": {
+  "start": 251.48,
+  "end": 326.64,
+  "wpm": 110,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Speaking a language is always harder than writing it, so learners should focus only on conversation.",
+   "Language skills like listening, reading, speaking and writing can be at different levels, so a learner can be strong in one and weak in another.",
+   "Learning grammar and vocabulary is the most important part of learning a language."
+  ],
+  "answer": 1
  }
 }

@@ -802,5 +802,17 @@
    "A man is explaining how to care for flowers so they do not wilt when they lack water."
   ],
   "answer": 0
+ },
+ "tpRvNiv8cyI": {
+  "start": 176.89,
+  "end": 253.79,
+  "wpm": 87,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Two brothers built a temple to get rid of a statue of the goddess Kannon.",
+   "Two brothers kept catching a statue of the goddess Kannon, and a wise man explained that she wanted to stay and help the people, so they built a temple where she could remain.",
+   "A wise man in the village told the brothers to move to Tokyo to build a famous temple."
+  ],
+  "answer": 1
  }
 }

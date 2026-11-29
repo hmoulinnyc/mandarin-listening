@@ -774,5 +774,17 @@
    "Workers in Chongqing prefer beef tripe because it has a strong and rich flavor."
   ],
   "answer": 0
+ },
+ "BIvNZz9Vi1U": {
+  "start": 283.43,
+  "end": 358.93,
+  "wpm": 139,
+  "question": "According to the speaker, why are most of the people seen living on the street men rather than women?",
+  "options": [
+   "Women have stronger circles of friends who can help them when they need it",
+   "Women are more likely to be sheltered by hospitals than men",
+   "Men are more willing to ask strangers on the street for help"
+  ],
+  "answer": 0
  }
 }

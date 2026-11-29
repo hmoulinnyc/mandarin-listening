@@ -1162,5 +1162,17 @@
    "Its light was too faint to be analyzed with any telescope."
   ],
   "answer": 1
+ },
+ "rPGPTzgY_4c": {
+  "start": 243.65,
+  "end": 318.69,
+  "wpm": 166,
+  "question": "According to the passage, why do the calculated lithium amounts not match what astronomers measure in ancient stars?",
+  "options": [
+   "Astronomers cannot observe ancient stars clearly enough to count their lithium.",
+   "The predicted lithium is about three times the measured amount, so something must have disappeared.",
+   "The cosmic background radiation shows that lithium was never produced in the early universe."
+  ],
+  "answer": 1
  }
 }
