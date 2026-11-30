@@ -1258,5 +1258,17 @@
    "Learning grammar and vocabulary is the most important part of learning a language."
   ],
   "answer": 1
+ },
+ "o4YGq9ZuHKI": {
+  "start": 370.0,
+  "end": 445.56,
+  "wpm": 89,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "How to greet a shop assistant and ask what an unfamiliar item is",
+   "How to make pão de queijo at home",
+   "How to bargain for a lower price at a market"
+  ],
+  "answer": 0
  }
 }

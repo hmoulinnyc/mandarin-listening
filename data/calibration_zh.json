@@ -786,5 +786,17 @@
    "Men are more willing to ask strangers on the street for help"
   ],
   "answer": 0
+ },
+ "vC7c6vFtQoA": {
+  "start": 239.47,
+  "end": 313.9,
+  "wpm": 79,
+  "question": "What is the main point of this video?",
+  "options": [
+   "Friends gather for a dinner at a restaurant, toast with drinks, and share several Chinese dishes",
+   "A family is cooking a large meal at home for a holiday party",
+   "A cooking teacher is showing viewers how to make a Chinese dish step by step"
+  ],
+  "answer": 0
  }
 }

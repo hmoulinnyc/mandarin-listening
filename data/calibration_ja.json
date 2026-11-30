@@ -862,5 +862,17 @@
    "Hanami is a modern sport where people compete to take the best photos of flowers."
   ],
   "answer": 0
+ },
+ "bRecoD9OsaM": {
+  "start": 110.08,
+  "end": 186.72,
+  "wpm": 57,
+  "question": "What is the main idea of this passage?",
+  "options": [
+   "A safety tip: glass cups can break if you drop them.",
+   "A magic show where a person drinks water from a cup until the cup is empty.",
+   "How to set up a table for a party."
+  ],
+  "answer": 1
  }
 }

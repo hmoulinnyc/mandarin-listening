@@ -1174,5 +1174,17 @@
    "The cosmic background radiation shows that lithium was never produced in the early universe."
   ],
   "answer": 1
+ },
+ "00lu4c6AMoA": {
+  "start": 254.73,
+  "end": 331.01,
+  "wpm": 158,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Dark matter is confirmed to exist, and the cosmic microwave background proves it.",
+   "A new theory may explain galaxy rotation without dark matter, but it must still match the cosmic microwave background as well as the standard model.",
+   "Galaxies grew too quickly in the early universe, so scientists must abandon the standard model of cosmology."
+  ],
+  "answer": 1
  }
 }

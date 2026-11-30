@@ -634,5 +634,17 @@
    "A photo of Rachel that he took in a city at night"
   ],
   "answer": 1
+ },
+ "ArCGNtoee-w": {
+  "start": 290.29,
+  "end": 341.07,
+  "wpm": 12,
+  "question": "What is the main point of the passage?",
+  "options": [
+   "They finished breakfast and are having coffee at Tim Hortons before going to a national park.",
+   "They are cooking lunch at home before going shopping in the city.",
+   "They are driving to work and skipping coffee this morning."
+  ],
+  "answer": 0
  }
 }

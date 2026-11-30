@@ -814,5 +814,17 @@
    "A wise man in the village told the brothers to move to Tokyo to build a famous temple."
   ],
   "answer": 1
+ },
+ "RvBDG0HQepc": {
+  "start": 150.28,
+  "end": 225.28,
+  "wpm": 61,
+  "question": "What is the main idea of the passage?",
+  "options": [
+   "The speaker is making money by selling magic tricks",
+   "The speaker is using magic fingers to make lots of money appear",
+   "The speaker is counting money and then giving it all away"
+  ],
+  "answer": 1
  }
 }
