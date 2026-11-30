@@ -798,5 +798,17 @@
    "A cooking teacher is showing viewers how to make a Chinese dish step by step"
   ],
   "answer": 0
+ },
+ "9uwj5tivxxg": {
+  "start": 206.6,
+  "end": 281.37,
+  "wpm": 98,
+  "question": "What is the main idea of the passage?",
+  "options": [
+   "A woman shows how to ask her boyfriend for help by pleading with him in a playful, flirtatious way",
+   "A woman is angry because her boyfriend will not open a water bottle for her",
+   "A woman teaches her friend how to open a water bottle by herself"
+  ],
+  "answer": 0
  }
 }

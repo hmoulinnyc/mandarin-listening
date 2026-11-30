@@ -874,5 +874,17 @@
    "How to set up a table for a party."
   ],
   "answer": 1
+ },
+ "xnuab5_p0rc": {
+  "start": 155.0,
+  "end": 233.44,
+  "wpm": 103,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "Sapporo's river and bridges are the most famous sights in Hokkaido.",
+   "Genghis Khan (jingisukan) is a Hokkaido local dish that became popular in an unexpected way historically.",
+   "Locals in Hokkaido have always loved eating lamb, and tourists now avoid it."
+  ],
+  "answer": 1
  }
 }

@@ -646,5 +646,17 @@
    "They are driving to work and skipping coffee this morning."
   ],
   "answer": 0
+ },
+ "vY8yBJonF-s": {
+  "start": 252.1,
+  "end": 325.3,
+  "wpm": 0,
+  "question": "What is the speaker mainly doing in this passage?",
+  "options": [
+   "Fixing a broken car engine in a garage",
+   "Turning off the car, then getting out to go shopping at a store",
+   "Driving the car to another city and taking photos of the road"
+  ],
+  "answer": 1
  }
 }

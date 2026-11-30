@@ -826,5 +826,17 @@
    "The speaker is counting money and then giving it all away"
   ],
   "answer": 1
+ },
+ "wLHq5dFOibU": {
+  "start": 804.92,
+  "end": 880.56,
+  "wpm": 140,
+  "question": "According to the speaker, why do many people feel frustrated and protest?",
+  "options": [
+   "Because they do not have enough free time to work and rest",
+   "Because they feel they cannot control their situation, even though they are told they can",
+   "Because the government has taken full control of their boats and businesses"
+  ],
+  "answer": 1
  }
 }

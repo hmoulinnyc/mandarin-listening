@@ -1186,5 +1186,17 @@
    "Galaxies grew too quickly in the early universe, so scientists must abandon the standard model of cosmology."
   ],
   "answer": 1
+ },
+ "TMRT1mObK8U": {
+  "start": 598.0,
+  "end": 673.0,
+  "wpm": 244,
+  "question": "What happens after someone challenges a proposed outcome on this network, if nobody else disputes it?",
+  "options": [
+   "The challenger wins the bond automatically and the outcome is reversed.",
+   "The proposed outcome is accepted as final, and the proposer gets the bond back with a small bonus.",
+   "The question is sent to a new vote, and the winner is decided by the majority of holders."
+  ],
+  "answer": 1
  }
 }

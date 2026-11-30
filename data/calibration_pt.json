@@ -1270,5 +1270,17 @@
    "How to bargain for a lower price at a market"
   ],
   "answer": 0
+ },
+ "PcLfHd0rY0Q": {
+  "start": 273.4,
+  "end": 349.16,
+  "wpm": 137,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker is inviting learners to join a community where they can practice Portuguese conversation in a relaxed setting.",
+   "The speaker is explaining how to get a job as a Portuguese teacher.",
+   "The speaker is complaining that people never talk in Portuguese sessions."
+  ],
+  "answer": 0
  }
 }
