@@ -838,5 +838,17 @@
    "Because the government has taken full control of their boats and businesses"
   ],
   "answer": 1
+ },
+ "wEO_8ghFM04": {
+  "start": 173.68,
+  "end": 249.08,
+  "wpm": 62,
+  "question": "What is the man's problem?",
+  "options": [
+   "His girlfriend cooks very badly.",
+   "He is sick and needs medicine.",
+   "His girlfriend is a pharmacist."
+  ],
+  "answer": 0
  }
 }

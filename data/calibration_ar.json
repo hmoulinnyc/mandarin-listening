@@ -658,5 +658,17 @@
    "Driving the car to another city and taking photos of the road"
   ],
   "answer": 1
+ },
+ "v8oThxkxlBo": {
+  "start": 247.92,
+  "end": 326.07,
+  "wpm": 0,
+  "question": "According to the speaker, what is the main subject of her teaching: which Arabic does she teach to children, and which other kind does she also teach?",
+  "options": [
+   "She teaches only English to adults and children",
+   "She teaches Modern Standard Arabic to children and also the Lebanese dialect",
+   "She teaches mathematics at a university in Lebanon"
+  ],
+  "answer": 1
  }
 }

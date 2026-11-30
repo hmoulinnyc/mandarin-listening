@@ -1198,5 +1198,17 @@
    "The question is sent to a new vote, and the winner is decided by the majority of holders."
   ],
   "answer": 1
+ },
+ "_FGfw1Co36A": {
+  "start": 705.36,
+  "end": 780.84,
+  "wpm": 253,
+  "question": "According to the passage, why did companies such as Ford, MIT and Apple become rich?",
+  "options": [
+   "They had large blocks of IP addresses, which became very valuable as the free supply ran out.",
+   "They sold their servers and cloud services to internet providers at very high prices.",
+   "They invented the internet protocol and received royalties from every connected device."
+  ],
+  "answer": 0
  }
 }
