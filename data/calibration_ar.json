@@ -670,5 +670,17 @@
    "She teaches mathematics at a university in Lebanon"
   ],
   "answer": 1
+ },
+ "MLZGBSUXKKw": {
+  "start": 281.0,
+  "end": 356.96,
+  "wpm": 2,
+  "question": "What is the main point of the passage?",
+  "options": [
+   "The speaker felt only sadness when she first arrived in Canada.",
+   "The speaker felt a mix of emotions, including sadness, tension, and excitement, when she first arrived in Canada.",
+   "The speaker decided to return to her home country because she could not adapt to Canada."
+  ],
+  "answer": 1
  }
 }

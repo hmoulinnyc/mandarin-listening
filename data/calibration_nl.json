@@ -1282,5 +1282,17 @@
    "You should start changing your habits now, even with small steps."
   ],
   "answer": 2
+ },
+ "3kJCvj6aCxc": {
+  "start": 451.15,
+  "end": 529.66,
+  "wpm": 98,
+  "question": "What is the speaker mainly doing in this conversation?",
+  "options": [
+   "Encouraging a nervous person before an interview with a writer",
+   "Explaining how to write a book about a dragon",
+   "Planning a trip to a restaurant"
+  ],
+  "answer": 0
  }
 }

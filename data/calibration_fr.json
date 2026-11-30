@@ -1210,5 +1210,17 @@
    "They invented the internet protocol and received royalties from every connected device."
   ],
   "answer": 0
+ },
+ "JHjfWsPKYqk": {
+  "start": 239.6,
+  "end": 315.08,
+  "wpm": 180,
+  "question": "What is the main idea of this passage?",
+  "options": [
+   "A comedian jokes that European audiences laugh at anything, and notes that this show is a first for everyone involved.",
+   "A group of friends argues about which city to visit first on a trip.",
+   "A cook explains how to prepare a traditional dish for a family dinner."
+  ],
+  "answer": 0
  }
 }

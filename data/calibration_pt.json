@@ -1282,5 +1282,17 @@
    "The speaker is complaining that people never talk in Portuguese sessions."
   ],
   "answer": 0
+ },
+ "bL_godVxzVo": {
+  "start": 224.44,
+  "end": 300.72,
+  "wpm": 112,
+  "question": "What is the main point the speaker makes near the end of this passage?",
+  "options": [
+   "The video teaches how to say prices and bargain in Portuguese.",
+   "Viewers are invited to join a membership platform with exercises to practice speaking Portuguese.",
+   "Watching videos is enough to become confident speaking Portuguese."
+  ],
+  "answer": 1
  }
 }

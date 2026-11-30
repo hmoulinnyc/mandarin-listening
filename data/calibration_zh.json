@@ -810,5 +810,17 @@
    "A woman teaches her friend how to open a water bottle by herself"
   ],
   "answer": 0
+ },
+ "SbtyFmDaTo4": {
+  "start": 189.13,
+  "end": 263.7,
+  "wpm": 105,
+  "question": "What is the main idea of this passage?",
+  "options": [
+   "Quanzhou's tea shops are the newest and most modern places in the city.",
+   "Old places in Quanzhou, like a well and a tea shop, keep community life and friendship going over time.",
+   "Visitors should avoid Quanzhou's old wells because they are unsafe."
+  ],
+  "answer": 1
  }
 }

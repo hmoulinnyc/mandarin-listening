@@ -850,5 +850,17 @@
    "His girlfriend is a pharmacist."
   ],
   "answer": 0
+ },
+ "33le9_s4TkQ": {
+  "start": 282.88,
+  "end": 359.64,
+  "wpm": 97,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker is confidently naming the exact country from the graffiti.",
+   "The speaker is trying to guess a location on a map from clues and is still unsure where it is.",
+   "The speaker is planning a trip to Latin America and comparing travel routes."
+  ],
+  "answer": 1
  }
 }
