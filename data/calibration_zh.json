@@ -834,5 +834,17 @@
    "Her father thinks she is a boy and is happy about it."
   ],
   "answer": 1
+ },
+ "VhDoma23uw4": {
+  "start": 530.27,
+  "end": 605.17,
+  "wpm": 100,
+  "question": "What is the speaker's main point about their job at the venue where they dealt cards?",
+  "options": [
+   "They worked there briefly and quit because they disliked the pay.",
+   "They earned good money there, but the late hours and hiding the job from their father were drawbacks.",
+   "They were embarrassed to tell their friends about the advertisement they saw on their phone."
+  ],
+  "answer": 1
  }
 }

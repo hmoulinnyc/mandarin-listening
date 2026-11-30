@@ -910,5 +910,29 @@
    "Giving directions to a clothing store"
   ],
   "answer": 1
+ },
+ "XCZBDP_RWSo": {
+  "start": 135.38,
+  "end": 217.42,
+  "wpm": 75,
+  "question": "What is the speaker mainly talking about?",
+  "options": [
+   "The speaker is buying tea at a convenience store.",
+   "The speaker is studying Japanese with the SakuraNL app on a smartphone.",
+   "The speaker is teaching a friend how to open a bottle."
+  ],
+  "answer": 1
+ },
+ "9cgLgYbpdS8": {
+  "start": 112.19,
+  "end": 188.22,
+  "wpm": 87,
+  "question": "What does the speaker say they like to do on their smartphone?",
+  "options": [
+   "Read books and study Japanese with the SakuraNL app",
+   "Watch videos and play games",
+   "Call friends and send messages"
+  ],
+  "answer": 0
  }
 }

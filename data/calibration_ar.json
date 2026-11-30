@@ -694,5 +694,17 @@
    "Whether their Arabic video transcripts contain errors that need fixing"
   ],
   "answer": 0
+ },
+ "hpz__Ip3hzQ": {
+  "start": 496.33,
+  "end": 571.56,
+  "wpm": 0,
+  "question": "What is the speaker mainly doing in this passage?",
+  "options": [
+   "Chopping vegetables for a salad",
+   "Melting ghee in a heated frying pan",
+   "Cleaning the kitchen after a meal"
+  ],
+  "answer": 1
  }
 }

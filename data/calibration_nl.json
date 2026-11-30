@@ -1306,5 +1306,17 @@
    "The speaker prefers to travel far away on weekends."
   ],
   "answer": 1
+ },
+ "Pz35Ow1A9GY": {
+  "start": 190.64,
+  "end": 266.96,
+  "wpm": 226,
+  "question": "What is the main point of this passage?",
+  "options": [
+   "The speaker is sharing that a magazine about female entrepreneurs, made with classmates, is now for sale and invites people to order it.",
+   "The speaker is explaining how to plan a productive day and asking friends to join a cafe visit.",
+   "The speaker is complaining about a school project and asking for help writing 70 articles."
+  ],
+  "answer": 0
  }
 }

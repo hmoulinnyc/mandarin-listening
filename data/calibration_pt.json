@@ -1306,5 +1306,17 @@
    "It is an app that only translates text from one language to another"
   ],
   "answer": 0
+ },
+ "L-tLcCInBSE": {
+  "start": 277.12,
+  "end": 353.04,
+  "wpm": 94,
+  "question": "What is the main point of the speaker's conversation about the community?",
+  "options": [
+   "It is a place where she can practice Portuguese with people from around the world, and it feels very family-like.",
+   "It is a Portuguese course that she pays a lot of money to attend.",
+   "It is a community where people only talk about their boyfriends and girlfriends."
+  ],
+  "answer": 0
  }
 }
