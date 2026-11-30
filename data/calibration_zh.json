@@ -822,5 +822,17 @@
    "Visitors should avoid Quanzhou's old wells because they are unsafe."
   ],
   "answer": 1
+ },
+ "imwuy3tL3P8": {
+  "start": 370.47,
+  "end": 448.1,
+  "wpm": 75,
+  "question": "What is the main point of the speaker's story about her father?",
+  "options": [
+   "Her father was always proud of her and never criticized her when she was young.",
+   "Her father used to call her lazy and stupid, but he later admitted she was smart and great.",
+   "Her father thinks she is a boy and is happy about it."
+  ],
+  "answer": 1
  }
 }

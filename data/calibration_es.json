@@ -862,5 +862,17 @@
    "The speaker is planning a trip to Latin America and comparing travel routes."
   ],
   "answer": 1
+ },
+ "as4GjStqg8c": {
+  "start": 537.76,
+  "end": 614.68,
+  "wpm": 149,
+  "question": "What is the main point of the passage?",
+  "options": [
+   "The speaker is angry that their family never visits them.",
+   "The speaker did not want to visit their baby niece at first, but went and found holding a baby strange.",
+   "The speaker lives far away and has never met any babies."
+  ],
+  "answer": 1
  }
 }

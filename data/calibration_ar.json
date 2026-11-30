@@ -682,5 +682,17 @@
    "The speaker decided to return to her home country because she could not adapt to Canada."
   ],
   "answer": 1
+ },
+ "TGNQ9RbtHrA": {
+  "start": 230.11,
+  "end": 304.35,
+  "wpm": 7,
+  "question": "What is the speaker's main concern about their Arabic library project?",
+  "options": [
+   "Whether they can keep it going alone, without a company or investors, and afford to fund it",
+   "Whether they should stop working on Arabic and switch to a different language",
+   "Whether their Arabic video transcripts contain errors that need fixing"
+  ],
+  "answer": 0
  }
 }

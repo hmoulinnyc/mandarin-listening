@@ -1294,5 +1294,17 @@
    "Watching videos is enough to become confident speaking Portuguese."
   ],
   "answer": 1
+ },
+ "URyjKokENXo": {
+  "start": 267.76,
+  "end": 343.2,
+  "wpm": 107,
+  "question": "What is the main purpose of Lingopie, according to the passage?",
+  "options": [
+   "It is a streaming service that teaches languages through TV shows and videos",
+   "It is a school that offers in-person Portuguese classes",
+   "It is an app that only translates text from one language to another"
+  ],
+  "answer": 0
  }
 }
