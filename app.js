@@ -355,6 +355,8 @@ async function boot() {
   lexicon = lexicon || {};
   state = Object.assign(defaultState(), state || {});
   library.forEach(v => (byId[v.id] = v));
+  // First visit, landing on the home page: start with the goal setup.
+  if (!location.hash && !welcomed() && !hasProgress()) history.replaceState(null, '', '#welcome');
   window.addEventListener('hashchange', render);
   document.addEventListener('click', e => {
     if (!e.target.closest('#popup') && !e.target.closest('.w')) closePopup();
@@ -372,7 +374,7 @@ function render() {
   document.querySelectorAll('[data-nav]').forEach(a =>
     a.classList.toggle('active', a.dataset.nav === (view === 'watch' ? 'feed' : view)));
   stopSayRecording();
-  const views = { feed: renderFeed, watch: renderWatch, level: renderLevel, plan: renderPlan, goals: renderGoals, scenes: renderScenes, say: renderSay, sounds: renderSounds, words: renderWords, log: renderLog };
+  const views = { welcome: renderWelcome, feed: renderFeed, watch: renderWatch, level: renderLevel, plan: renderPlan, goals: renderGoals, scenes: renderScenes, say: renderSay, sounds: renderSounds, words: renderWords, log: renderLog };
   (views[view] || renderFeed)();
   window.scrollTo(0, 0);
 }
@@ -424,6 +426,7 @@ function renderFeed() {
   const opt = (val, label, cur) => `<option value="${esc(val)}" ${val === cur ? 'selected' : ''}>${esc(label)}</option>`;
 
   $('#main').innerHTML = `
+    ${!state.goal ? myGoalCard() : ''}
     <div class="feed-head">
       <div>
         <h1>${topic ? esc(topic.name) : 'What to watch'}</h1>
@@ -474,6 +477,8 @@ function renderFeed() {
 // rates how much they understood (and, where prepared, answers one quick question about it), and
 // the comfortable speed and vocabulary are estimated from that.
 const CALIBRATION_CLIPS = 6, CLIP_SECONDS = 75;
+// Multiple-choice checks after each clip (data/calibration_<lang>.json). Off for now: they need work.
+const CALIBRATION_QUESTIONS = false;
 const ASSESSMENT_TIERS = ['Slow learner speech', 'Everyday learner speech', 'Extended learner conversations', 'Native conversations', 'Native arguments and explanations'];
 let calib = null, calPlayer = null, calibQuestions = null, calClipTimer = null;
 
@@ -524,7 +529,7 @@ async function renderLevel() {
   $('#main').innerHTML = `
     <div class="level">
       <h1>Find my level</h1>
-      <p class="lede">Listen to up to ${CALIBRATION_CLIPS} short clips (roughly 1–1½ minutes each), without captions. Rate your understanding and answer a quick check.
+      <p class="lede">Listen to up to ${CALIBRATION_CLIPS} short clips (roughly 1–1½ minutes each), without captions. ${CALIBRATION_QUESTIONS ? 'Rate your understanding and answer a quick check.' : 'After each one, rate honestly how much you understood.'}
         ${hasNative ? 'Stronger answers unlock native conversations and explanations, each with two questions about details and reasoning.' : 'Each clip adapts to your last answer.'}</p>
       <p class="muted small">This is a listening practice estimate, not a CEFR placement test. ${hasNative ? 'Native difficulty bands are provisional and need feedback from learners.' : ''}</p>
       ${last ? `<div class="zone-note">Last result (${esc(last.date)}): ${last.version === 2 && last.nativeTier >= 3 ? `<b>${ASSESSMENT_TIERS[last.nativeTier]}</b>` : `comfortable around <b>${last.comfortWpm} words/min</b>`}. ${last.version !== 2 && hasNative ? 'The assessment now includes harder native clips; try it again.' : ''} <a href="#plan">See my plan</a></div>` : ''}
@@ -581,7 +586,7 @@ async function calibrationClip() {
     <div class="level">
       <div class="cal-progress"><div style="width:${((n - 1) / CALIBRATION_CLIPS) * 100}%"></div></div>
       <h1>Clip ${n} of ${CALIBRATION_CLIPS}</h1>
-      <p class="muted">${esc(ASSESSMENT_TIERS[v.assessmentTier])} · ${Math.round(win.end - win.start)} seconds. Listen first, then rate your understanding. ${q?.native ? 'Two questions check details and reasoning.' : ''}</p>
+      <p class="muted">${esc(ASSESSMENT_TIERS[v.assessmentTier])} · ${Math.round(win.end - win.start)} seconds. Listen first, then rate your understanding. ${CALIBRATION_QUESTIONS && q?.native ? 'Two questions check details and reasoning.' : ''}</p>
       <div class="video-wrap"><div id="cal-yt"></div>
         <div id="sub-mask" class="sub-mask" hidden title="Drag to move, drag the bottom edge to resize">
           <span class="sub-mask-label">subtitles hidden · drag to fit</span><span class="sub-mask-grip"></span>
@@ -633,7 +638,9 @@ async function calibrationClip() {
     // The video's overall speed, the same measure the feed and the plan compare against.
     const result = { id: v.id, tier: v.assessmentTier, native: !!q?.native, start: win.start, end: win.end, wpm: v.wpm, clipWpm: win.wpm, u: Number(b.dataset.u), rated: Number(b.dataset.u) };
     if (calPlayer && calPlayer.pauseVideo) calPlayer.pauseVideo();
-    if (q && (q.question || q.questions)) askCalibrationQuestion(q, result); else finishClip(result);
+    // The comprehension questions are off until they're improved: the self-rating counts on its own.
+    if (CALIBRATION_QUESTIONS && q && (q.question || q.questions)) askCalibrationQuestion(q, result);
+    else { if (!CALIBRATION_QUESTIONS) result.checked = true; finishClip(result); }
   }));
 }
 
@@ -782,12 +789,13 @@ const planDone = id => {
 function renderPlan() {
   freshMain();
   const nativeTier = state.level?.version === 2 ? state.level.nativeTier || 0 : 0;
-  if (!state.plan || (state.plan.nativeTier || 0) !== nativeTier) state.plan = buildPlan(state.plan?.minutesPerDay || 30), save();
+  if (!state.plan || (state.plan.nativeTier || 0) !== nativeTier) state.plan = buildPlan(state.plan?.minutesPerDay || state.goal?.minutes || 30), save();
   const plan = state.plan;
   const ids = plan.days.flat().filter(id => byId[id]);
   const done = ids.filter(planDone).length;
   const dayNow = Math.min(6, Math.max(0, Math.round((new Date(today()) - new Date(plan.created)) / 864e5)));
   $('#main').innerHTML = `
+    ${myGoalCard(true)}
     <div class="plan-head">
       <div>
         <h1>My plan</h1>
@@ -1355,8 +1363,9 @@ function renderGoals() {
   const hear = q => `<a class="chip" href="#words?q=${encodeURIComponent(q)}" title="Hear it in real videos">🔎 hear it</a>`;
 
   $('#main').innerHTML = `
+    ${myGoalCard()}
     <div class="goal-head">
-      <h1>Goal</h1>
+      <h1>${state.goal ? 'The path' : 'Goal'}</h1>
       <p style="font-size:17px;margin:4px 0 0">${esc(goals.goal)}</p>
     </div>
     ${goals.stages.map(st => {
@@ -2428,6 +2437,194 @@ function sayCard() {
   </div>`;
 }
 
+// ---------- welcome: help a new learner set a goal ----------
+// A short guided setup: language → why → where you are now → time → a concrete goal sentence and a
+// first week. Saved per language in state.goal; "welcomed" languages are kept in the shared profile.
+const REASONS = [
+  ['person', '💬', 'Talk with someone', 'A partner, friend, family member or coworker'],
+  ['travel', '✈️', 'Travel', 'Get around and chat with people where it’s spoken'],
+  ['work', '💼', 'Work or study', 'Meetings, colleagues, classes'],
+  ['roots', '🏠', 'Family roots', 'Connect with my heritage and relatives'],
+  ['culture', '🎬', 'Films, music, culture', 'Enjoy shows and videos as they are'],
+  ['fun', '✨', 'Just because', 'I love the language'],
+];
+// Self-assessed starting point: share of native speaking speed, and rough vocabulary.
+const START_LEVELS = [
+  ['zero', 'Total beginner', 'I know almost no words yet.', 0.35, 300],
+  ['words', 'I know some words', 'Greetings, numbers, a few phrases. I catch little when people talk.', 0.5, 800],
+  ['basic', 'Simple conversations', 'I can follow slow, simple speech about familiar things.', 0.65, 1500],
+  ['everyday', 'Everyday conversations, with effort', 'I follow a lot of normal speech but miss details and fast talk.', 0.8, 3000],
+  ['comfortable', 'Comfortable', 'I follow most native speech and want more range and polish.', 0.95, 6000],
+];
+const DAILY_MINUTES = [10, 20, 30, 45, 60];
+const WELCOME_DRAFT = 'luisteren-welcome-draft';
+const hasProgress = () => state.log.length > 0 || Object.keys(state.watched).length > 0 || !!state.level;
+const welcomed = () => !!loadProfile().welcomed?.[LANG];
+
+function welcomeDraft() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(WELCOME_DRAFT)); } catch (e) { /* storage blocked */ }
+  return d && d.lang === LANG ? d : { lang: LANG, reasons: [], who: '', why: '', start: null, minutes: 30, ...(state.goal || {}) };
+}
+function keepDraft(d) { try { sessionStorage.setItem(WELCOME_DRAFT, JSON.stringify(d)); } catch (e) { /* storage blocked */ } }
+
+// The finish line, said concretely. Practice-ready (Hours tab) is the shared definition behind it.
+function goalSentence(d, when) {
+  const L = LANGUAGES[LANG].name, who = (d.who || '').trim(), r = d.reasons;
+  const core = r.includes('person') ? `Hold a 10-minute conversation${who ? ` with ${who}` : ''} in ${L} without switching to English`
+    : r.includes('roots') ? `Talk with my family in ${L} about everyday life`
+    : r.includes('travel') ? `Get around and chat with people on a trip, in ${L}, without falling back on English`
+    : r.includes('work') ? `Follow everyday conversations and small talk at work in ${L}`
+    : r.includes('culture') ? `Enjoy ${L} videos and films without English subtitles`
+    : `Hold an easy conversation with a native ${L} speaker`;
+  return `${core}${when ? `, by ${when}` : ''}.`;
+}
+// When practice-ready is likely at this pace, from this starting point (a rough middle of the range).
+function goalWhen(d) {
+  const L = START_LEVELS.findIndex(x => x[0] === d.start);
+  const saved = [state.comfortWpm, state.vocabSize, state.goal];
+  const placeAt = i => {
+    state.comfortWpm = Math.round(START_LEVELS[i][3] * (PRACTICE.nativeWpm[LANG] || 160));
+    state.vocabSize = START_LEVELS[i][4];
+    state.goal = { ...(state.goal || {}), start: START_LEVELS[i][0] };
+    return practiceEstimate();
+  };
+  let est, next = null;
+  if (L >= 0 && !state.level) {
+    est = placeAt(L);
+    // First milestone: the next step up ("simple conversations", …), sooner and more motivating.
+    if (L < START_LEVELS.length - 2) next = { name: START_LEVELS[L + 1][1], hours: Math.max(1, placeAt(L + 1).E - est.E) };
+  } else est = practiceEstimate();
+  [state.comfortWpm, state.vocabSize, state.goal] = saved;
+  const byDate = h => { const date = new Date(); date.setDate(date.getDate() + Math.round(h / (d.minutes / 60))); return monthYear(date); };
+  const hours = (est.low + est.high) / 2;
+  return { text: hours < 10 ? 'within a few weeks' : byDate(hours), hours,
+    next: next && { ...next, when: byDate(next.hours * (est.remaining ? hours / est.remaining : 1)) } };
+}
+
+function renderWelcome() {
+  freshMain();
+  const d = welcomeDraft();
+  const step = Math.max(AVAILABLE.length > 1 ? 1 : 2, Number(route().params.get('step')) || (AVAILABLE.length > 1 ? 1 : 2));
+  const go = n => { keepDraft(d); location.hash = `welcome?step=${n}`; };
+  const L = LANGUAGES[LANG].name;
+  const dots = [1, 2, 3, 4, 5].map(n => `<span class="${n === step ? 'on' : n < step ? 'done' : ''}"></span>`).join('');
+  let body = '';
+  if (step === 1) {
+    body = `<h1>Welcome! Which language are you learning?</h1>
+      <p class="muted">You learn here by listening to real people: videos matched to your level, with captions in the language you’re learning. First, let’s set a goal together. It takes about two minutes.</p>
+      <div class="wz-grid">${AVAILABLE.map(l => `<button class="wz-card ${l === LANG ? 'on' : ''}" data-lang="${l}"><b>${esc(LANGUAGES[l].name)}</b><span class="muted small">${esc(LANGUAGES[l].tag)}</span></button>`).join('')}</div>`;
+  } else if (step === 2) {
+    body = `<h1>Why ${esc(L)}?</h1>
+      <p class="muted">Pick everything that applies. A real reason, ideally a real person, is what keeps people going.</p>
+      <div class="wz-grid">${REASONS.map(([k, icon, t, sub]) => `<button class="wz-card ${d.reasons.includes(k) ? 'on' : ''}" data-reason="${k}"><b>${icon} ${esc(t)}</b><span class="muted small">${esc(sub)}</span></button>`).join('')}</div>
+      <div class="wz-field" ${d.reasons.includes('person') ? '' : 'hidden'} id="wzWho"><label>Who do you want to talk with? <input type="text" id="wzWhoIn" placeholder="e.g. my roommate Mathilde" value="${esc(d.who)}"></label></div>
+      <div class="wz-field"><label>In your own words (optional) <input type="text" id="wzWhy" placeholder="e.g. chat with my climbing friends in their language" value="${esc(d.why)}"></label></div>`;
+  } else if (step === 3) {
+    const profile = loadProfile();
+    body = `<h1>Where are you now in ${esc(L)}?</h1>
+      <p class="muted">A rough guess is fine. You can measure it properly later with <b>Find my level</b>.</p>
+      <div class="wz-list">${START_LEVELS.map(([k, t, sub]) => `<button class="wz-card ${d.start === k ? 'on' : ''}" data-start="${k}"><b>${esc(t)}</b><span class="muted small">${esc(sub)}</span></button>`).join('')}</div>
+      <h2 style="margin-top:18px">Other languages you speak</h2>
+      <p class="muted small" style="margin:0">Close languages make listening much quicker (Spanish helps a lot with Portuguese, for example). English is assumed.</p>
+      <div id="knownRows">${profile.known.map((k, i) => knownRow(k, i)).join('')}</div>
+      <button type="button" id="knownAdd">＋ Add a language</button>`;
+  } else if (step === 4) {
+    body = `<h1>How much time a day?</h1>
+      <p class="muted">Regular beats long: 20 minutes every day does more than two hours on Sunday. Listening while you cook or commute counts.</p>
+      <div class="wz-grid wz-mins">${DAILY_MINUTES.map(m => `<button class="wz-card ${d.minutes === m ? 'on' : ''}" data-min="${m}"><b>${m} min</b><span class="muted small">${m <= 10 ? 'a start' : m <= 20 ? 'steady' : m <= 30 ? 'good pace' : m <= 45 ? 'fast' : 'intensive'}</span></button>`).join('')}</div>`;
+  } else {
+    const when = goalWhen(d);
+    if (!d.statementEdited) d.statement = goalSentence(d, when.text);
+    const first = [
+      d.start && d.start !== 'zero' ? ['#level', 'Take <b>Find my level</b> (about 10 minutes) so videos match you from day one'] : null,
+      ['#plan', `Watch from <b>your plan</b>: about ${d.minutes} minutes a day of videos picked for your level`],
+      ['#goals', `Learn the <b>Stage 1 phrases</b> in Goals: the ones that keep a conversation going`],
+      d.reasons.includes('person') ? ['#log', `When you talk with ${esc((d.who || 'someone').trim() || 'someone')}, log it in <b>Hours</b>: real conversations count most`] : null,
+    ].filter(Boolean);
+    body = `<h1>Your goal</h1>
+      <p class="muted">Here’s your goal in one sentence. Make it yours: change anything that doesn’t sound like you.</p>
+      <textarea id="wzStatement" rows="3" class="wz-statement">${esc(d.statement)}</textarea>
+      <p class="muted small">Based on your answers, practice-ready (talking with native speakers comfortably, without it being a chore for them) is about ${Math.round(when.hours / 10) * 10 || 'a few'} hours of listening away${when.hours >= 10 ? `, around <b>${esc(when.text)}</b> at ${d.minutes} minutes a day` : ''}. The Hours tab refines this as you go.</p>
+      ${when.next ? `<p class="muted small">First milestone: <b>${esc(when.next.name.toLowerCase())}</b>, roughly ${Math.max(5, Math.round(when.next.hours / 5) * 5)} hours away (around ${esc(when.next.when)}).</p>` : ''}
+      <h2>Your first week</h2>
+      <ol class="wz-first">${first.map(([href, t]) => `<li><a href="${href}" data-finish>${t}</a></li>`).join('')}</ol>`;
+  }
+  const canNext = step === 1 || (step === 2 && d.reasons.length) || (step === 3 && d.start) || step === 4;
+  $('#main').innerHTML = `<div class="wz">
+    <div class="wz-dots">${dots}</div>
+    ${body}
+    <div class="row wz-nav">
+      ${step > (AVAILABLE.length > 1 ? 1 : 2) ? `<button id="wzBack">← Back</button>` : ''}
+      ${step < 5 ? `<button class="primary" id="wzNext" ${canNext ? '' : 'disabled'}>Next →</button>` : '<button class="primary" id="wzDone">Save my goal and start →</button>'}
+      ${welcomed() || hasProgress() ? '<a href="#feed" class="muted small" style="margin-left:auto">Skip for now</a>' : ''}
+    </div></div>`;
+
+  const main = $('#main');
+  $('#wzBack')?.addEventListener('click', () => go(step - 1));
+  $('#wzNext')?.addEventListener('click', () => go(step + 1));
+  main.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.lang) {
+      if (b.dataset.lang === LANG) { go(2); return; }
+      try { localStorage.setItem('lang', b.dataset.lang); } catch (err) { /* storage blocked */ }
+      location.hash = 'welcome?step=2'; location.reload();
+    } else if (b.dataset.reason) {
+      const k = b.dataset.reason;
+      d.reasons = d.reasons.includes(k) ? d.reasons.filter(x => x !== k) : [...d.reasons, k];
+      b.classList.toggle('on'); $('#wzWho').hidden = !d.reasons.includes('person');
+      $('#wzNext').disabled = !d.reasons.length; d.statementEdited = false; keepDraft(d);
+    } else if (b.dataset.start) {
+      d.start = b.dataset.start; d.statementEdited = false;
+      main.querySelectorAll('[data-start]').forEach(x => x.classList.toggle('on', x === b)); $('#wzNext').disabled = false; keepDraft(d);
+    } else if (b.dataset.min) {
+      d.minutes = Number(b.dataset.min); d.statementEdited = false;
+      main.querySelectorAll('[data-min]').forEach(x => x.classList.toggle('on', x === b)); keepDraft(d);
+    } else if (b.id === 'knownAdd' || b.dataset.krm != null) {
+      const rows = [...main.querySelectorAll('#knownRows .known-row')].map(r => ({ lang: r.querySelector('[data-k=lang]').value, level: r.querySelector('[data-k=level]').value }));
+      if (b.id === 'knownAdd') rows.push({ lang: 'es', level: 'intermediate' }); else rows.splice(Number(b.dataset.krm), 1);
+      $('#knownRows').innerHTML = rows.map(knownRow).join('');
+      saveKnown();
+    }
+  });
+  const saveKnown = () => {
+    const p = loadProfile();
+    p.known = [...main.querySelectorAll('#knownRows .known-row')].map(r => ({ lang: r.querySelector('[data-k=lang]').value, level: r.querySelector('[data-k=level]').value }))
+      .filter((k, i, a) => a.findIndex(x => x.lang === k.lang) === i);
+    saveProfile(p);
+  };
+  main.addEventListener('change', e => { if (e.target.closest('#knownRows')) saveKnown(); });
+  $('#wzWhoIn')?.addEventListener('input', e => { d.who = e.target.value; d.statementEdited = false; keepDraft(d); });
+  $('#wzWhy')?.addEventListener('input', e => { d.why = e.target.value; keepDraft(d); });
+  $('#wzStatement')?.addEventListener('input', e => { d.statement = e.target.value; d.statementEdited = true; keepDraft(d); });
+  const finish = target => {
+    state.goal = { reasons: d.reasons, who: d.who.trim(), why: d.why.trim(), start: d.start, minutes: d.minutes, statement: d.statement.trim(), set: today() };
+    // A self-assessed starting point until a level check or ratings say more.
+    const lvl = START_LEVELS.find(x => x[0] === d.start);
+    if (lvl && !state.level && !Object.values(state.watched).some(w => w.understood != null)) {
+      state.comfortWpm = Math.round(lvl[3] * (PRACTICE.nativeWpm[LANG] || 160));
+      state.vocabSize = lvl[4];
+    }
+    state.plan = null;  // rebuilt at the chosen minutes a day
+    const p = loadProfile(); p.welcomed = { ...(p.welcomed || {}), [LANG]: today() }; saveProfile(p);
+    try { sessionStorage.removeItem(WELCOME_DRAFT); } catch (err) { /* storage blocked */ }
+    save();
+    location.hash = target;
+  };
+  $('#wzDone')?.addEventListener('click', () => finish(d.start && d.start !== 'zero' ? '#level' : '#plan'));
+  main.querySelectorAll('[data-finish]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); finish(a.getAttribute('href')); }));
+}
+
+// "My goal" card for the Goals and Plan tabs; a nudge on the feed when there's none yet.
+function myGoalCard(compact = false) {
+  const g = state.goal;
+  if (!g) return `<div class="zone-note wz-nudge">🎯 <b>Set your goal</b>: two minutes to say why you’re learning and where you want to get. <a href="#welcome?step=2">Set it now →</a></div>`;
+  return `<div class="box my-goal${compact ? ' compact' : ''}"><div class="muted small">🎯 My goal · ${g.minutes} min a day</div>
+    <div class="my-goal-text">${esc(g.statement)}</div>${!compact && g.why ? `<div class="muted small">“${esc(g.why)}”</div>` : ''}
+    <a class="small" href="#welcome?step=2">✎ Change my goal</a></div>`;
+}
+
 // ---------- road to practice-ready ----------
 // The product's finish line: comfortable walking up to a native speaker and practicing, at a level
 // where it isn't a chore for them. Estimate = benchmark hours × language difficulty × languages you
@@ -2470,7 +2667,8 @@ function practiceEstimate() {
   const target = Math.round(0.85 * (PRACTICE.nativeWpm[LANG] || 160));
   const logged = state.log.reduce((n, e) => n + e.seconds, 0) / 3600;
   const ratings = Object.values(state.watched).filter(w => w.understood != null).length;
-  const measured = !!state.level || ratings >= 3;
+  // A level check or a few ratings place you; until then, the starting point you chose in the goal setup.
+  const measured = !!state.level || ratings >= 3 || !!state.goal?.start;
   const clamp = x => Math.max(0, Math.min(1, x));
   const share = (wpm, vocab) => 0.6 * clamp((wpm - 0.4 * target) / (0.6 * target)) + 0.4 * clamp(vocab / PRACTICE.vocab);
   // Early progress is quick, the last stretch slow: reaching share m of the way costs about m^1.6 of the hours.
@@ -2518,7 +2716,7 @@ function roadCard() {
   const checks = readinessChecks(est);
   const ready = checks.every(c => c.ok);
   const profile = loadProfile();
-  const pace = est.perDay >= 5 / 60 ? est.perDay : 0.5;
+  const pace = est.perDay >= 5 / 60 ? est.perDay : (state.goal?.minutes || 30) / 60;
   const when = h => { const d = new Date(); d.setDate(d.getDate() + Math.round(h / pace)); return monthYear(d); };
   const hrs = h => (h < 10 ? h.toFixed(1) : Math.round(h / 10) * 10);
   const factors = [
@@ -2533,7 +2731,7 @@ function roadCard() {
     ${ready ? `<div class="road-head">You’re practice-ready 🎉</div><p class="small" style="margin:4px 0 10px">Go talk to people. Keep logging conversations below; they’re the best practice now.</p>`
       : est.remaining < 5 ? `<div class="road-head">Almost there</div><p class="small" style="margin:4px 0 10px">Your listening is close enough. Tick off the checks below, mostly by talking to people.</p>`
       : `<div class="road-head">About ${hrs(est.low)}–${hrs(est.high)} more hours</div>
-         <p class="small" style="margin:4px 0 10px">${est.perDay >= 5 / 60 ? `At your pace (${Math.round(est.perDay * 60)} min a day)` : 'At 30 min a day'}: around ${when(est.low)} – ${when(est.high)}.</p>
+         <p class="small" style="margin:4px 0 10px">${est.perDay >= 5 / 60 ? `At your pace (${Math.round(est.perDay * 60)} min a day)` : `At ${state.goal?.minutes || 30} min a day`}: around ${when(est.low)} – ${when(est.high)}.</p>
          <div class="progress"><div style="width:${Math.min(100, (est.E / est.H) * 100)}%"></div></div>`}
     <ul class="checks">${checks.map(c => `<li class="${c.ok ? 'ok' : ''}"><span class="tick">${c.ok ? '✓' : '○'}</span><b>${c.label}</b> <span class="muted small">${c.detail}</span></li>`).join('')}</ul>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
