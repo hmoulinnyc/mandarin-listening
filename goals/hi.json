@@ -1,0 +1,186 @@
+{
+  "language": "हिंदी",
+  "track": "listening",
+  "goal": "Understand everyday spoken Hindi by ear and hold simple conversations, from slow learner videos up to native explainers and news.",
+  "startingVocab": 300,
+  "startingWpm": 60,
+  "regionalName": "everyday mix",
+  "stages": [
+    {
+      "id": "s1",
+      "name": "Stage 1 · Keep the conversation going",
+      "why": "A few phrases that keep a Hindi speaker talking to you, slowly enough to follow, without switching to English.",
+      "milestone": "I had a short conversation in Hindi and asked someone to slow down or repeat, in Hindi.",
+      "phrases": [
+        {
+          "nl": "इसे हिंदी में क्या कहते हैं?",
+          "gloss": "ise hindī men kyā kahte hain? · What do you call this in Hindi?",
+          "search": "क्या कहते हैं"
+        },
+        {
+          "nl": "इसका मतलब क्या है?",
+          "gloss": "iskā matlab kyā hai? · What does this mean?",
+          "search": "मतलब"
+        },
+        {
+          "nl": "फिर से बोलिए, प्लीज़।",
+          "gloss": "phir se boliye, plīz · Say it again, please.",
+          "search": "फिर से"
+        },
+        {
+          "nl": "धीरे-धीरे बोलिए।",
+          "gloss": "dhīre-dhīre boliye · Please speak slowly.",
+          "search": "धीरे"
+        },
+        {
+          "nl": "मुझे समझ नहीं आया।",
+          "gloss": "mujhe samajh nahīn āyā · I didn't understand.",
+          "search": "समझ नहीं"
+        },
+        {
+          "nl": "अच्छा, ठीक है!",
+          "gloss": "achchhā, ṭhīk hai! · Oh I see, okay!",
+          "search": "ठीक है"
+        },
+        {
+          "nl": "और आप?",
+          "gloss": "aur āp? · And you? (passing the turn back)",
+          "search": "और आप"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Stage 2 · How people really talk",
+      "why": "Fillers, connectors and the English words everyone mixes in. Hearing them as filler makes natural Hindi much easier to follow.",
+      "milestone": "I can hear matlab and yaar as filler in a fast video.",
+      "words": [
+        {
+          "nl": "मतलब",
+          "gloss": "matlab · I mean, like"
+        },
+        {
+          "nl": "यार",
+          "gloss": "yār · buddy, man (casual)"
+        },
+        {
+          "nl": "अच्छा",
+          "gloss": "achchhā · oh, okay, really?"
+        },
+        {
+          "nl": "तो",
+          "gloss": "to · so, then"
+        },
+        {
+          "nl": "बस",
+          "gloss": "bas · that's it, just"
+        },
+        {
+          "nl": "वैसे",
+          "gloss": "vaise · by the way, actually"
+        },
+        {
+          "nl": "चलो",
+          "gloss": "chalo · come on, okay then"
+        },
+        {
+          "nl": "हाँ जी",
+          "gloss": "hān jī · yes (polite)"
+        }
+      ],
+      "recognize": [
+        {
+          "nl": "क्या बात है!",
+          "gloss": "kyā bāt hai! · Wow, great!"
+        },
+        {
+          "nl": "कोई बात नहीं",
+          "gloss": "koī bāt nahīn · no problem"
+        },
+        {
+          "nl": "पता नहीं",
+          "gloss": "patā nahīn · I don't know"
+        },
+        {
+          "nl": "हो गया",
+          "gloss": "ho gayā · done, it happened"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Stage 3 · Topic playlists",
+      "why": "Narrow listening: the same vocabulary in many voices.",
+      "milestone": "I watched five videos on one topic in a week.",
+      "topics": [
+        {
+          "id": "food",
+          "name": "खाना",
+          "gloss": "Food",
+          "keywords": [
+            "खाना",
+            "खाने",
+            "चाय",
+            "रोटी",
+            "दाल",
+            "मसाला",
+            "स्वाद"
+          ]
+        },
+        {
+          "id": "daily",
+          "name": "रोज़ की ज़िंदगी",
+          "gloss": "Daily life",
+          "keywords": [
+            "घर",
+            "काम",
+            "सुबह",
+            "शाम",
+            "दिन",
+            "परिवार",
+            "बाज़ार"
+          ]
+        },
+        {
+          "id": "travel",
+          "name": "सफ़र",
+          "gloss": "Travel",
+          "keywords": [
+            "सफ़र",
+            "यात्रा",
+            "ट्रेन",
+            "शहर",
+            "गाँव",
+            "दिल्ली",
+            "मुंबई"
+          ]
+        },
+        {
+          "id": "news",
+          "name": "ख़बरें",
+          "gloss": "News & world",
+          "keywords": [
+            "सरकार",
+            "देश",
+            "दुनिया",
+            "चुनाव",
+            "भारत",
+            "लोग"
+          ]
+        },
+        {
+          "id": "stories",
+          "name": "कहानियाँ",
+          "gloss": "Stories",
+          "keywords": [
+            "कहानी",
+            "राजा",
+            "गाँव",
+            "बच्चे",
+            "दोस्त"
+          ]
+        }
+      ]
+    }
+  ]
+}

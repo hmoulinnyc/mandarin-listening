@@ -17,6 +17,7 @@ const LANGUAGES = {
   zh: { tag: '中文', name: 'Mandarin', voice: 'zh-CN' },
   ja: { tag: '日本語', name: 'Japanese', voice: 'ja-JP' },
   es: { tag: 'ES', name: 'Spanish', voice: 'es-ES', accents: { spain: 'Spain', mexico: 'Mexico' } },
+  hi: { tag: 'हिंदी', name: 'Hindi', voice: 'hi-IN' },
 };
 const LEVELS = ['Complete beginner', 'Beginner', 'Intermediate', 'Intermediate/Advanced', 'Advanced'];
 // The languages this copy offers: all of them locally; on a published site, CONFIG.langs (default CONFIG.lang).
@@ -841,10 +842,13 @@ function renderPlan() {
 const UNDERSTOOD = [[5, 'Almost nothing'], [25, 'A few words'], [50, 'The gist'], [75, 'Most of it'], [95, 'Nearly all']];
 const understoodLabel = pct => (UNDERSTOOD.find(([p]) => p === pct) || [0, ''])[1];
 // Words in Chinese characters (Mandarin), or kana and kanji (Japanese).
-const CJK = LANG === 'ja' ? /[\u3040-\u30ff\u4e00-\u9fff\uff66-\uff9f]/ : /[\u4e00-\u9fff]/;
-const HAS_READINGS = LANG === 'zh' || LANG === 'ja';
+const CJK = LANG === 'ja' ? /[\u3040-\u30ff\u4e00-\u9fff\uff66-\uff9f]/ : LANG === 'hi' ? /[\u0900-\u0963\u0966-\u097F]/ : /[\u4e00-\u9fff]/;
+// Languages whose captions carry a reading per word (pinyin, furigana, Hindi romanization).
+const HAS_READINGS = LANG === 'zh' || LANG === 'ja' || LANG === 'hi';
+// Languages written without spaces between words (word lists are characters, text joins without spaces).
+const NO_SPACES = LANG === 'zh' || LANG === 'ja';
 // Labels for the reading switch: [both, characters only, reading only].
-const READING_LABELS = LANG === 'ja' ? ['ふりがな', '漢字', 'rōmaji'] : ['拼音+汉字', '汉字', 'pīnyīn'];
+const READING_LABELS = LANG === 'ja' ? ['ふりがな', '漢字', 'rōmaji'] : LANG === 'hi' ? ['हिंदी + roman', 'हिंदी', 'roman'] : ['拼音+汉字', '汉字', 'pīnyīn'];
 
 // A caption line as tappable words. Chinese and Japanese lines come pre-split into words (w) with
 // readings: pinyin (p) for Mandarin; furigana (p, kanji words only) and romaji (r) for Japanese.
@@ -889,7 +893,7 @@ async function renderWatch() {
   const pinyinOf = {};
   lines.forEach(l => (l.w || []).forEach((w, i) => { if (l.p && l.p[i]) pinyinOf[w] = l.p[i]; }));
   const preview = Object.entries(v.words)
-    .filter(([w]) => !isKnown(w) && lexicon[w] && lexicon[w][0] > 0 && (HAS_READINGS || w.length > 2))
+    .filter(([w]) => !isKnown(w) && lexicon[w] && lexicon[w][0] > 0 && (NO_SPACES || w.length > 2))
     .sort((x, y) => y[1] - x[1]).slice(0, 10);
 
   $('#main').innerHTML = `
@@ -1326,7 +1330,7 @@ function openWordPopup(word, anchor, line) {
     <div class="muted small">${lx && lx[0] ? `#${lx[0].toLocaleString()} most common word` : 'Rare word'}${lx && lx[1] ? ' · looks like English' : ''}${mine ? ` · in my words (${mine.status})` : ''}</div>
     <div class="actions">
       <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&hl=${LANG === 'zh' ? 'zh-CN' : LANG}&q=${encodeURIComponent(word)}">🖼 Picture</a>
-      <a target="_blank" rel="noopener" href="${LANG === 'zh' ? `https://www.mdbg.net/chinese/dictionary?wdqb=${encodeURIComponent(word)}` : LANG === 'ja' ? `https://jisho.org/search/${encodeURIComponent(word)}` : `https://${LANG}.wiktionary.org/wiki/${encodeURIComponent(word)}`}">📖 Meaning</a>
+      <a target="_blank" rel="noopener" href="${LANG === 'zh' ? `https://www.mdbg.net/chinese/dictionary?wdqb=${encodeURIComponent(word)}` : LANG === 'ja' ? `https://jisho.org/search/${encodeURIComponent(word)}` : LANG === 'hi' ? `https://www.shabdkosh.com/dictionary/hindi-english/${encodeURIComponent(word)}` : `https://${LANG}.wiktionary.org/wiki/${encodeURIComponent(word)}`}">📖 Meaning</a>
       <button data-act="save">${mine ? '★ Saved' : '☆ Save word'}</button>
       <button data-act="known">✓ I know it</button>
       <a href="#words?q=${encodeURIComponent(word)}">🔎 Other clips</a>
@@ -1859,9 +1863,9 @@ const SAY_GOOD = 90, SAY_REPLAY = 80;
 // Captions have no per-word timings, so word times are estimated from their position in the line.
 // Speakers pause at punctuation (teachers especially), so the pause after a sentence or a comma gets
 // its own share of the time instead of being spread over every word.
-const SENT_END = /[.?!…。？！؟]["”»]?$/, CLAUSE_END = /[,;:、，،؛]$/;
+const SENT_END = /[.?!…。？！؟।॥]["”»]?$/, CLAUSE_END = /[,;:、，،؛]$/;
 function timedTokens(l, end) {
-  const toks = HAS_READINGS ? (l.w || [...l.t]) : l.t.split(/\s+/).filter(Boolean);
+  const toks = l.w || (NO_SPACES ? [...l.t] : l.t.split(/\s+/).filter(Boolean));
   // (No pause counted after the last word: the line's end time is when the speech ends.)
   const pause = (w, k) => (k === toks.length - 1 ? 0 : SENT_END.test(w) ? 8 : CLAUSE_END.test(w) ? 3 : 0);
   const total = toks.reduce((n, w, k) => n + w.length + pause(w, k), 0) || 1;
@@ -1889,7 +1893,7 @@ function splitLongLine(l, end) {
   });
   if (groups.length < 2) return [{ ...l, e: end }];
   return groups.map(g => {
-    const unit = { s: g[0].s, e: g[g.length - 1].e, t: g.map(x => x.w).join(HAS_READINGS ? '' : ' ') };
+    const unit = { s: g[0].s, e: g[g.length - 1].e, t: g.map(x => x.w).join(l.w || NO_SPACES ? '' : ' ') };
     if (l.w) { unit.w = g.map(x => l.w[x.k]); if (l.p) unit.p = g.map(x => l.p[x.k]); if (l.r) unit.r = g.map(x => l.r[x.k]); }
     return unit;
   });
@@ -1899,7 +1903,7 @@ function buildPhrases(lines) {
   // Merge caption lines (long ones cut into sentences) into sentence-sized phrases of about 3–14 words,
   // cut at punctuation or pauses. Each phrase keeps its pieces in .lines (with estimated end times in .e).
   const units = lines.flatMap((l, i) => splitLongLine(l, lines[i + 1] ? Math.min(l.e, lines[i + 1].s) : l.e));
-  const size = l => (HAS_READINGS ? Math.ceil((l.t || '').replace(/\s/g, '').length / 2) : l.t.split(/\s+/).filter(Boolean).length);
+  const size = l => (NO_SPACES ? Math.ceil((l.t || '').replace(/\s/g, '').length / 2) : l.t.split(/\s+/).filter(Boolean).length);
   const out = [];
   let cur = null;
   units.forEach((u, i) => {
@@ -1910,7 +1914,7 @@ function buildPhrases(lines) {
     if (!next || SENT_END.test(u.t.trim()) || next.s - u.e > 0.6 || cur.n >= 9 || cur.n + size(next) > 14) {
       cur.lines = cur.idx.map(j => units[j]);
       cur.e = Math.min(u.e + 0.25, next ? next.s + 0.1 : Infinity);
-      cur.text = cur.lines.map(x => x.t).join(HAS_READINGS ? '' : ' ');
+      cur.text = cur.lines.map(x => x.t).join(NO_SPACES ? '' : ' ');
       cur.words = cur.lines.flatMap(x => x.w || [...x.t]);
       out.push(cur);
       cur = null;
@@ -1930,7 +1934,7 @@ function loadSayPinyin() {
 }
 const sayNorm = w => arNorm(w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'"));
 function sayTokens(text) {
-  if (HAS_READINGS) return [...text.matchAll(/\p{Script=Latin}[\p{Script=Latin}\p{M}]*|[\p{L}\p{N}]/gu)].map(m => ({
+  if (NO_SPACES) return [...text.matchAll(/\p{Script=Latin}[\p{Script=Latin}\p{M}]*|[\p{L}\p{N}]/gu)].map(m => ({
     w: m[0], start: m.index, ignore: /\p{Script=Latin}/u.test(m[0]),
     n: LANG === 'zh' ? (sayPinyin[m[0]] || m[0]) : m[0],
   }));
@@ -1974,10 +1978,10 @@ function splitPhrase(ph) {
       const comma = [0, -1, 1, -2, 2].map(d => end + d).find(b => b > start + 1 && b < n - 1 && ws[b - 1].comma);
       if (comma) end = comma;
       // Don't end a part on a little word ("o", "de", "a"): it belongs with what follows.
-      else if (!HAS_READINGS && end - start > 2 && ws[end - 1].w.length <= 2) end--;
+      else if (!NO_SPACES && end - start > 2 && ws[end - 1].w.length <= 2) end--;
     }
     const part = ws.slice(start, end);
-    chunks.push({ s: Math.max(ph.s - 0.1, part[0].s - 0.15), e: Math.min(ph.e, part[part.length - 1].e + 0.2), text: part.map(x => x.w).join(HAS_READINGS ? '' : ' ') });
+    chunks.push({ s: Math.max(ph.s - 0.1, part[0].s - 0.15), e: Math.min(ph.e, part[part.length - 1].e + 0.2), text: part.map(x => x.w).join(NO_SPACES ? '' : ' ') });
     start = end;
   }
   return chunks;
@@ -2040,7 +2044,7 @@ function rptRender(phase, extra = {}) {
   const chunk = rpt.queue ? rpt.queue[rpt.q] : null;
   const showText = !state.settings.sayEcho || phase === 'result';
   const text = extra.words
-    ? extra.words.map(x => `<span${x.cls ? ` class="say-${x.cls}"` : ''}>${esc(x.w)}</span>`).join(HAS_READINGS ? '' : ' ')
+    ? extra.words.map(x => `<span${x.cls ? ` class="say-${x.cls}"` : ''}>${esc(x.w)}</span>`).join(NO_SPACES ? '' : ' ')
     : !showText ? '<span class="muted">(listen, then repeat from memory)</span>'
     : chunk ? esc(chunk.text) : lines.map(lineSpans).join(' ');
   const status = {
@@ -2280,7 +2284,7 @@ function recordSay(r, result) {
     d.n++; d.sum += result.score;
   }
   let words = result.words.filter(x => !x.ignore);
-  if (HAS_READINGS) {
+  if (NO_SPACES) {
     const ph = r.queue ? r.queue[r.q] : r.phrases[r.i], units = r.queue ? phraseWords(r.phrases[r.i]).map(x => x.w) : r.phrases[r.i].words;
     let from = 0;
     words = (units || []).flatMap(w => {
@@ -2295,7 +2299,7 @@ function recordSay(r, result) {
   const observed = new Map(), severity = { ok: 0, near: 1, miss: 2 };
   for (const x of words) {
     const w = wordKey(x.w);  // same key as My words (lowercase; Arabic without vowel marks)
-    if (!HAS_READINGS && w.length < 3) continue;
+    if (!NO_SPACES && w.length < 3) continue;
     if (!observed.has(w) || severity[x.cls] > severity[observed.get(w)]) observed.set(w, x.cls);
   }
   for (const [w, cls] of observed) {
@@ -2419,7 +2423,7 @@ function sayCard() {
   const meaningWeek = days.slice(7).map(d => s.meaning.days[d]).filter(Boolean);
   const meaningN = meaningWeek.reduce((n, d) => n + d.n, 0);
   const understood = meaningN ? Math.round(100 * meaningWeek.reduce((n, d) => n + d.got + d.partly * 0.5, 0) / meaningN) + '%' : '–';
-  const tricky = Object.entries(s.miss).filter(([w, c]) => c >= 1 && (HAS_READINGS || w.length >= 3)).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const tricky = Object.entries(s.miss).filter(([w, c]) => c >= 1 && (NO_SPACES || w.length >= 3)).sort((a, b) => b[1] - a[1]).slice(0, 10);
   return `<div class="box" style="margin-top:16px">
     <h2>Pronunciation (Repeat after me)</h2>
     <div class="stats" style="margin-bottom:10px">
@@ -2633,17 +2637,17 @@ const PRACTICE = {
   // Hours of listening for an English speaker in an "easy" language (Dreaming-Spanish-style level 4–5).
   baseHours: 450,
   // Relative effort for English speakers (US Foreign Service Institute categories).
-  difficulty: { nl: 1, fr: 1, pt: 1, es: 1, it: 1, ar: 2.6, zh: 2.8, ja: 3 },
+  difficulty: { nl: 1, fr: 1, pt: 1, es: 1, it: 1, hi: 1.6, ar: 2.6, zh: 2.8, ja: 3 },
   // Everyday native conversation, in this app's words/min (Mandarin and Japanese: segmented words).
-  nativeWpm: { nl: 160, fr: 185, pt: 150, es: 180, zh: 170, ja: 180, ar: 130 },
+  nativeWpm: { nl: 160, fr: 185, pt: 150, es: 180, hi: 150, zh: 170, ja: 180, ar: 130 },
   vocab: 2000,
 };
-const KNOWN_LANGS = { en: 'English', es: 'Spanish', fr: 'French', pt: 'Portuguese', it: 'Italian', ca: 'Catalan', ro: 'Romanian', de: 'German', nl: 'Dutch', zh: 'Mandarin', yue: 'Cantonese', ja: 'Japanese', ko: 'Korean', ar: 'Arabic', ru: 'Russian' };
+const KNOWN_LANGS = { en: 'English', es: 'Spanish', fr: 'French', pt: 'Portuguese', it: 'Italian', ca: 'Catalan', ro: 'Romanian', de: 'German', nl: 'Dutch', zh: 'Mandarin', yue: 'Cantonese', ja: 'Japanese', ko: 'Korean', ar: 'Arabic', ru: 'Russian', hi: 'Hindi', ur: 'Urdu', pa: 'Punjabi', bn: 'Bengali' };
 const KNOWN_LEVELS = { native: 1, advanced: 0.8, intermediate: 0.5, beginner: 0.2 };
 // How much knowing one language helps you *hear* another (rough lexical/sound overlap, 0–1).
 // Shared writing alone (kanji/hanzi) barely helps listening, so those pairs stay low.
 const SIMILAR = { 'es-pt': .85, 'es-it': .8, 'es-ca': .85, 'es-fr': .7, 'es-ro': .65, 'fr-it': .8, 'fr-pt': .65, 'fr-ca': .8, 'fr-ro': .65,
-  'pt-it': .75, 'pt-ca': .75, 'it-ro': .7, 'ca-it': .75, 'nl-de': .75, 'zh-yue': .45, 'ja-zh': .2, 'ja-yue': .15, 'ja-ko': .25, 'ko-zh': .15 };
+  'pt-it': .75, 'pt-ca': .75, 'it-ro': .7, 'ca-it': .75, 'nl-de': .75, 'zh-yue': .45, 'ja-zh': .2, 'ja-yue': .15, 'ja-ko': .25, 'ko-zh': .15, 'hi-ur': .9, 'hi-pa': .45, 'hi-bn': .35 };
 const similarity = (a, b) => SIMILAR[`${a}-${b}`] ?? SIMILAR[`${b}-${a}`] ?? 0;
 const PROFILE_KEY = 'luisteren-profile';  // shared by every language on this device
 function loadProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || { known: [] }; } catch (e) { return { known: [] }; } }
