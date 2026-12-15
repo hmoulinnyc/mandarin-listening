@@ -2473,7 +2473,7 @@ function welcomeDraft() {
 function keepDraft(d) { try { sessionStorage.setItem(WELCOME_DRAFT, JSON.stringify(d)); } catch (e) { /* storage blocked */ } }
 
 // The finish line, said concretely. Practice-ready (Hours tab) is the shared definition behind it.
-function goalSentence(d, when) {
+function goalSentence(d) {
   const L = LANGUAGES[LANG].name, who = (d.who || '').trim(), r = d.reasons;
   const core = r.includes('person') ? `Hold a 10-minute conversation${who ? ` with ${who}` : ''} in ${L} without switching to English`
     : r.includes('roots') ? `Talk with my family in ${L} about everyday life`
@@ -2481,31 +2481,8 @@ function goalSentence(d, when) {
     : r.includes('work') ? `Follow everyday conversations and small talk at work in ${L}`
     : r.includes('culture') ? `Enjoy ${L} videos and films without English subtitles`
     : `Hold an easy conversation with a native ${L} speaker`;
-  return `${core}${when ? `, by ${when}` : ''}.`;
+  return `${core}.`;
 }
-// When practice-ready is likely at this pace, from this starting point (a rough middle of the range).
-function goalWhen(d) {
-  const L = START_LEVELS.findIndex(x => x[0] === d.start);
-  const saved = [state.comfortWpm, state.vocabSize, state.goal];
-  const placeAt = i => {
-    state.comfortWpm = Math.round(START_LEVELS[i][3] * (PRACTICE.nativeWpm[LANG] || 160));
-    state.vocabSize = START_LEVELS[i][4];
-    state.goal = { ...(state.goal || {}), start: START_LEVELS[i][0] };
-    return practiceEstimate();
-  };
-  let est, next = null;
-  if (L >= 0 && !state.level) {
-    est = placeAt(L);
-    // First milestone: the next step up ("simple conversations", …), sooner and more motivating.
-    if (L < START_LEVELS.length - 2) next = { name: START_LEVELS[L + 1][1], hours: Math.max(1, placeAt(L + 1).E - est.E) };
-  } else est = practiceEstimate();
-  [state.comfortWpm, state.vocabSize, state.goal] = saved;
-  const byDate = h => { const date = new Date(); date.setDate(date.getDate() + Math.round(h / (d.minutes / 60))); return monthYear(date); };
-  const hours = (est.low + est.high) / 2;
-  return { text: hours < 10 ? 'within a few weeks' : byDate(hours), hours,
-    next: next && { ...next, when: byDate(next.hours * (est.remaining ? hours / est.remaining : 1)) } };
-}
-
 function renderWelcome() {
   freshMain();
   const d = welcomeDraft();
@@ -2538,8 +2515,7 @@ function renderWelcome() {
       <p class="muted">Regular beats long: 20 minutes every day does more than two hours on Sunday. Listening while you cook or commute counts.</p>
       <div class="wz-grid wz-mins">${DAILY_MINUTES.map(m => `<button class="wz-card ${d.minutes === m ? 'on' : ''}" data-min="${m}"><b>${m} min</b><span class="muted small">${m <= 10 ? 'a start' : m <= 20 ? 'steady' : m <= 30 ? 'good pace' : m <= 45 ? 'fast' : 'intensive'}</span></button>`).join('')}</div>`;
   } else {
-    const when = goalWhen(d);
-    if (!d.statementEdited) d.statement = goalSentence(d, when.text);
+    if (!d.statementEdited) d.statement = goalSentence(d);
     const first = [
       d.start && d.start !== 'zero' ? ['#level', 'Take <b>Find my level</b> (about 10 minutes) so videos match you from day one'] : null,
       ['#plan', `Watch from <b>your plan</b>: about ${d.minutes} minutes a day of videos picked for your level`],
@@ -2549,8 +2525,7 @@ function renderWelcome() {
     body = `<h1>Your goal</h1>
       <p class="muted">Here’s your goal in one sentence. Make it yours: change anything that doesn’t sound like you.</p>
       <textarea id="wzStatement" rows="3" class="wz-statement">${esc(d.statement)}</textarea>
-      <p class="muted small">Based on your answers, practice-ready (talking with native speakers comfortably, without it being a chore for them) is about ${Math.round(when.hours / 10) * 10 || 'a few'} hours of listening away${when.hours >= 10 ? `, around <b>${esc(when.text)}</b> at ${d.minutes} minutes a day` : ''}. The Hours tab refines this as you go.</p>
-      ${when.next ? `<p class="muted small">First milestone: <b>${esc(when.next.name.toLowerCase())}</b>, roughly ${Math.max(5, Math.round(when.next.hours / 5) * 5)} hours away (around ${esc(when.next.when)}).</p>` : ''}
+      <p class="muted small">Once you’ve been listening for a while, the Hours tab shows how far along you are.</p>
       <h2>Your first week</h2>
       <ol class="wz-first">${first.map(([href, t]) => `<li><a href="${href}" data-finish>${t}</a></li>`).join('')}</ol>`;
   }
