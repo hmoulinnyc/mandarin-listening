@@ -2442,16 +2442,7 @@ function sayCard() {
 }
 
 // ---------- welcome: help a new learner set a goal ----------
-// A short guided setup: language → why → where you are now → time → a concrete goal sentence and a
-// first week. Saved per language in state.goal; "welcomed" languages are kept in the shared profile.
-const REASONS = [
-  ['person', '💬', 'Talk with someone', 'A partner, friend, family member or coworker'],
-  ['travel', '✈️', 'Travel', 'Get around and chat with people where it’s spoken'],
-  ['work', '💼', 'Work or study', 'Meetings, colleagues, classes'],
-  ['roots', '🏠', 'Family roots', 'Connect with my heritage and relatives'],
-  ['culture', '🎬', 'Films, music, culture', 'Enjoy shows and videos as they are'],
-  ['fun', '✨', 'Just because', 'I love the language'],
-];
+// A short guided setup: language → where you are now → time → a goal sentence and a first week. Saved per language in state.goal; "welcomed" languages are kept in the shared profile.
 // Self-assessed starting point: share of native speaking speed, and rough vocabulary.
 const START_LEVELS = [
   ['zero', 'Total beginner', 'I know almost no words yet.', 0.35, 300],
@@ -2489,19 +2480,13 @@ function renderWelcome() {
   const step = Math.max(AVAILABLE.length > 1 ? 1 : 2, Number(route().params.get('step')) || (AVAILABLE.length > 1 ? 1 : 2));
   const go = n => { keepDraft(d); location.hash = `welcome?step=${n}`; };
   const L = LANGUAGES[LANG].name;
-  const dots = [1, 2, 3, 4, 5].map(n => `<span class="${n === step ? 'on' : n < step ? 'done' : ''}"></span>`).join('');
+  const dots = [1, 2, 3, 4].map(n => `<span class="${n === step ? 'on' : n < step ? 'done' : ''}"></span>`).join('');
   let body = '';
   if (step === 1) {
     body = `<h1>Welcome! Which language are you learning?</h1>
-      <p class="muted">You learn here by listening to real people: videos matched to your level, with captions in the language you’re learning. First, let’s set a goal together. It takes about two minutes.</p>
+      <p class="muted">You learn here by listening to real people: videos matched to your level, with captions in the language you’re learning. First, three quick questions so the videos fit you. It takes about a minute.</p>
       <div class="wz-grid">${AVAILABLE.map(l => `<button class="wz-card ${l === LANG ? 'on' : ''}" data-lang="${l}"><b>${esc(LANGUAGES[l].name)}</b><span class="muted small">${esc(LANGUAGES[l].tag)}</span></button>`).join('')}</div>`;
   } else if (step === 2) {
-    body = `<h1>Why ${esc(L)}?</h1>
-      <p class="muted">Pick everything that applies. A real reason, ideally a real person, is what keeps people going.</p>
-      <div class="wz-grid">${REASONS.map(([k, icon, t, sub]) => `<button class="wz-card ${d.reasons.includes(k) ? 'on' : ''}" data-reason="${k}"><b>${icon} ${esc(t)}</b><span class="muted small">${esc(sub)}</span></button>`).join('')}</div>
-      <div class="wz-field" ${d.reasons.includes('person') ? '' : 'hidden'} id="wzWho"><label>Who do you want to talk with? <input type="text" id="wzWhoIn" placeholder="e.g. my roommate Mathilde" value="${esc(d.who)}"></label></div>
-      <div class="wz-field"><label>In your own words (optional) <input type="text" id="wzWhy" placeholder="e.g. chat with my climbing friends in their language" value="${esc(d.why)}"></label></div>`;
-  } else if (step === 3) {
     const profile = loadProfile();
     body = `<h1>Where are you now in ${esc(L)}?</h1>
       <p class="muted">A rough guess is fine. You can measure it properly later with <b>Find my level</b>.</p>
@@ -2510,7 +2495,7 @@ function renderWelcome() {
       <p class="muted small" style="margin:0">Close languages make listening much quicker (Spanish helps a lot with Portuguese, for example). English is assumed.</p>
       <div id="knownRows">${profile.known.map((k, i) => knownRow(k, i)).join('')}</div>
       <button type="button" id="knownAdd">＋ Add a language</button>`;
-  } else if (step === 4) {
+  } else if (step === 3) {
     body = `<h1>How much time a day?</h1>
       <p class="muted">Regular beats long: 20 minutes every day does more than two hours on Sunday. Listening while you cook or commute counts.</p>
       <div class="wz-grid wz-mins">${DAILY_MINUTES.map(m => `<button class="wz-card ${d.minutes === m ? 'on' : ''}" data-min="${m}"><b>${m} min</b><span class="muted small">${m <= 10 ? 'a start' : m <= 20 ? 'steady' : m <= 30 ? 'good pace' : m <= 45 ? 'fast' : 'intensive'}</span></button>`).join('')}</div>`;
@@ -2520,7 +2505,7 @@ function renderWelcome() {
       d.start && d.start !== 'zero' ? ['#level', 'Take <b>Find my level</b> (about 10 minutes) so videos match you from day one'] : null,
       ['#plan', `Watch from <b>your plan</b>: about ${d.minutes} minutes a day of videos picked for your level`],
       ['#goals', `Learn the <b>Stage 1 phrases</b> in Goals: the ones that keep a conversation going`],
-      d.reasons.includes('person') ? ['#log', `When you talk with ${esc((d.who || 'someone').trim() || 'someone')}, log it in <b>Hours</b>: real conversations count most`] : null,
+      ['#log', 'When you talk with a native speaker, log it in <b>Hours</b>: real conversations count most'],
     ].filter(Boolean);
     body = `<h1>Your goal</h1>
       <p class="muted">Here’s your goal in one sentence. Make it yours: change anything that doesn’t sound like you.</p>
@@ -2529,13 +2514,13 @@ function renderWelcome() {
       <h2>Your first week</h2>
       <ol class="wz-first">${first.map(([href, t]) => `<li><a href="${href}" data-finish>${t}</a></li>`).join('')}</ol>`;
   }
-  const canNext = step === 1 || (step === 2 && d.reasons.length) || (step === 3 && d.start) || step === 4;
+  const canNext = step === 1 || (step === 2 && d.start) || step === 3;
   $('#main').innerHTML = `<div class="wz">
     <div class="wz-dots">${dots}</div>
     ${body}
     <div class="row wz-nav">
       ${step > (AVAILABLE.length > 1 ? 1 : 2) ? `<button id="wzBack">← Back</button>` : ''}
-      ${step < 5 ? `<button class="primary" id="wzNext" ${canNext ? '' : 'disabled'}>Next →</button>` : '<button class="primary" id="wzDone">Save my goal and start →</button>'}
+      ${step < 4 ? `<button class="primary" id="wzNext" ${canNext ? '' : 'disabled'}>Next →</button>` : '<button class="primary" id="wzDone">Save my goal and start →</button>'}
       ${welcomed() || hasProgress() ? '<a href="#feed" class="muted small" style="margin-left:auto">Skip for now</a>' : ''}
     </div></div>`;
 
@@ -2549,11 +2534,6 @@ function renderWelcome() {
       if (b.dataset.lang === LANG) { go(2); return; }
       try { localStorage.setItem('lang', b.dataset.lang); } catch (err) { /* storage blocked */ }
       location.hash = 'welcome?step=2'; location.reload();
-    } else if (b.dataset.reason) {
-      const k = b.dataset.reason;
-      d.reasons = d.reasons.includes(k) ? d.reasons.filter(x => x !== k) : [...d.reasons, k];
-      b.classList.toggle('on'); $('#wzWho').hidden = !d.reasons.includes('person');
-      $('#wzNext').disabled = !d.reasons.length; d.statementEdited = false; keepDraft(d);
     } else if (b.dataset.start) {
       d.start = b.dataset.start; d.statementEdited = false;
       main.querySelectorAll('[data-start]').forEach(x => x.classList.toggle('on', x === b)); $('#wzNext').disabled = false; keepDraft(d);
@@ -2574,8 +2554,6 @@ function renderWelcome() {
     saveProfile(p);
   };
   main.addEventListener('change', e => { if (e.target.closest('#knownRows')) saveKnown(); });
-  $('#wzWhoIn')?.addEventListener('input', e => { d.who = e.target.value; d.statementEdited = false; keepDraft(d); });
-  $('#wzWhy')?.addEventListener('input', e => { d.why = e.target.value; keepDraft(d); });
   $('#wzStatement')?.addEventListener('input', e => { d.statement = e.target.value; d.statementEdited = true; keepDraft(d); });
   const finish = target => {
     state.goal = { reasons: d.reasons, who: d.who.trim(), why: d.why.trim(), start: d.start, minutes: d.minutes, statement: d.statement.trim(), set: today() };
@@ -2598,7 +2576,7 @@ function renderWelcome() {
 // "My goal" card for the Goals and Plan tabs; a nudge on the feed when there's none yet.
 function myGoalCard(compact = false) {
   const g = state.goal;
-  if (!g) return `<div class="zone-note wz-nudge">🎯 <b>Set your goal</b>: two minutes to say why you’re learning and where you want to get. <a href="#welcome?step=2">Set it now →</a></div>`;
+  if (!g) return `<div class="zone-note wz-nudge">🎯 <b>Set your goal</b>: a minute to say where you are and how much time you have. <a href="#welcome?step=2">Set it now →</a></div>`;
   return `<div class="box my-goal${compact ? ' compact' : ''}"><div class="muted small">🎯 My goal · ${g.minutes} min a day</div>
     <div class="my-goal-text">${esc(g.statement)}</div>${!compact && g.why ? `<div class="muted small">“${esc(g.why)}”</div>` : ''}
     <a class="small" href="#welcome?step=2">✎ Change my goal</a></div>`;
